@@ -1,0 +1,51 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "https://example.com/pool-pump-wifi-config.json",
+    "title": "Pool Pump WiFi Configuration",
+    "description": "BLE service definition for WiFi configuration",
+    "service": {
+        "uuid": "0x00FF",
+        "name": "WiFi Configuration Service",
+        "characteristics": [
+            {
+                "uuid": "0xFF01",
+                "name": "WiFi SSID",
+                "properties": [
+                    "read",
+                    "write"
+                ],
+                "permissions": [
+                    "read",
+                    "write"
+                ],
+                "maxLength": 32,
+                "description": "WiFi network SSID (max 32 characters)"
+            },
+            {
+                "uuid": "0xFF02",
+                "name": "WiFi Password",
+                "properties": [
+                    "write"
+                ],
+                "permissions": [
+                    "write"
+                ],
+                "maxLength": 64,
+                "description": "WiFi network password (max 64 characters, write-only for security)"
+            },
+            {
+                "uuid": "0xFF03",
+                "name": "Connection Status",
+                "properties": [
+                    "read",
+                    "notify"
+                ],
+                "permissions": [
+                    "read"
+                ],
+                "maxLength": 1,
+                "description": "WiFi connection status (0=disconnected, 1=connecting, 2=connected, 3=failed)"
+            }
+        ]
+    }
+}

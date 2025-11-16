@@ -1,0 +1,87 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "https://example.com/pool-pump-ble-service.schema.json",
+    "title": "Pool Pump BLE Service Specification",
+    "description": "Bluetooth Low Energy GATT service specification for pool pump WiFi configuration",
+    "type": "object",
+    "properties": {
+        "service": {
+            "type": "object",
+            "properties": {
+                "uuid": {
+                    "type": "string",
+                    "const": "0x00FF",
+                    "description": "Custom WiFi Configuration Service UUID"
+                },
+                "name": {
+                    "type": "string",
+                    "const": "WiFi Configuration Service"
+                },
+                "characteristics": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/characteristic"
+                    }
+                }
+            },
+            "required": [
+                "uuid",
+                "name",
+                "characteristics"
+            ]
+        }
+    },
+    "definitions": {
+        "characteristic": {
+            "type": "object",
+            "properties": {
+                "uuid": {
+                    "type": "string",
+                    "description": "Characteristic UUID"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Human-readable characteristic name"
+                },
+                "properties": {
+                    "type": "array",
+                    "items": {
+                        "type": "string",
+                        "enum": [
+                            "read",
+                            "write",
+                            "notify",
+                            "indicate"
+                        ]
+                    },
+                    "description": "GATT characteristic properties"
+                },
+                "permissions": {
+                    "type": "array",
+                    "items": {
+                        "type": "string",
+                        "enum": [
+                            "read",
+                            "write"
+                        ]
+                    },
+                    "description": "GATT characteristic permissions"
+                },
+                "maxLength": {
+                    "type": "integer",
+                    "description": "Maximum data length in bytes"
+                },
+                "description": {
+                    "type": "string",
+                    "description": "Characteristic description"
+                }
+            },
+            "required": [
+                "uuid",
+                "name",
+                "properties",
+                "permissions"
+            ]
+        }
+    }
+}
